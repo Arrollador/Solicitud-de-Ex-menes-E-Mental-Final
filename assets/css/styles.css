@@ -1,0 +1,129 @@
+/* === Paleta "Clásico" estable === */
+:root{
+  --bg:#f7fafc; --card:#ffffff; --muted:#64748b; --text:#0f172a;
+  --primary:#2563eb; --accent:#10b981; --danger:#ef4444; --border:#e2e8f0;
+  --header-h:2.6cm;
+  --gap-under-header:1cm;
+  --footer-h:1.6cm;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg, #f1f5f9 0%, #f7fafc 100%);
+  color:var(--text);
+  font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+}
+
+.app-topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex; gap:12px; align-items:center}
+.logo-circle{
+  display:grid; place-items:center;
+  width:36px; height:36px; border-radius:999px;
+  background:linear-gradient(160deg, var(--primary), var(--accent));
+  color:white; font-weight:700;
+}
+.brand-text h1{margin:0; font-size:18px}
+.brand-text p{margin:0; color:var(--muted); font-size:12px}
+
+.container{max-width:1100px; margin:24px auto; padding:0 16px}
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px; padding:18px; margin-bottom:16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+.card h2{margin-top:0; font-size:20px}
+
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr}}
+
+.field label{display:block; margin-bottom:6px; color:#334155}
+.field input[type="text"], .field input[type="number"], .field input[type="date"], textarea{
+  width:100%; background:white; color:var(--text);
+  border:1px solid var(--border); border-radius:12px; padding:10px 12px;
+}
+textarea{resize:vertical}
+
+.divider{grid-column:1 / -1; height:1px; background:var(--border); margin:6px 0}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  background:white; border:1px solid var(--border); border-radius:999px;
+  padding:8px 12px; cursor:pointer;
+}
+.chip input{accent-color:var(--primary)}
+
+.btn{
+  border:1px solid var(--border); background:white; color:var(--text);
+  padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;
+}
+.btn.primary{background:linear-gradient(160deg, var(--primary), #60a5fa); color:white}
+.btn.secondary{background:#eef2ff}
+.btn.danger{background:#fee2e2; border-color:#fecaca; color:#7f1d1d}
+.btn:active{transform:translateY(1px)}
+
+.actions-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.muted{color:var(--muted)}
+.sticky-actions{position:sticky; bottom:0; z-index:5; backdrop-filter: blur(6px) saturate(1.1)}
+
+.subsections details{border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:#fff}
+.subsections summary{cursor:pointer; font-weight:700}
+
+.hidden{display:none}
+
+.preview-wrapper{margin-top:16px}
+.print-area{display:flex; flex-direction:column; gap:16px}
+
+/* === Page layout === */
+.page{
+  background:white; color:#111827;
+  border-radius:12px; overflow:hidden; border:1px solid #e5e7eb;
+}
+.page-inner{padding:12px 18px 10px 18px; display:flex; flex-direction:column;}
+.page-header{display:flex; align-items:center; gap:10px; border-bottom:1px solid #e5e7eb; padding-bottom:6px}
+.page-header img{max-height:1.8cm; width:auto; height:auto}
+.page-header .hdr-title{font-weight:800; font-size:16px}
+.page-patient{font-size:14px; margin-top:6px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+@media (max-width:700px){.page-patient{grid-template-columns:1fr 1fr}}
+.page-body{flex:1 1 auto; margin-top:var(--gap-under-header);}
+/* columns for page 1 only */
+.columns-2{column-count:2; column-gap:16px}
+.columns-2 .section{break-inside: avoid; page-break-inside: avoid}
+.section-title{font-weight:800; margin:0 0 6px 0; border-top:2px solid #e5e7eb; padding-top:8px}
+ul.clean{margin:6px 0 10px 18px}
+ul.clean li{margin:2px 0}
+
+.page-sign{margin-top:6px; border-top:1px dashed #e5e7eb; padding-top:6px; display:flex; align-items:flex-end; gap:16px; justify-content:flex-start}
+.sign-firma{max-height:2cm; height:auto; width:auto}
+.sign-timbre{max-height:2cm; height:auto; width:auto}
+.sign-id{font-size:12px; margin-top:4px}
+
+.page-footer{margin-top:6px; border-top:1px solid #e5e7eb; padding-top:6px; text-align:center; font-size:11px; color:#444}
+
+/* Lists in textareas */
+.page .section ol{margin:6px 0 8px 18px}
+.page .section ul{margin:6px 0 8px 18px}
+.page .section li{margin:2px 0}
+
+/* === Print rules === */
+@media print {
+  @page{ size: A4; margin: 0; }
+  body{background:white}
+  .app-topbar, .actions, .actions-row, .card:not(.keep), .topnav, .chips, .subsections details > summary{ display:none !important; }
+  .page{ page-break-after: always; break-after: page; border:none; border-radius:0; margin:0 }
+  .page:last-child{ page-break-after: auto; break-after: auto; }
+  .columns-2{font-size:12.2px; line-height:1.25}
+}

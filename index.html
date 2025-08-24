@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de Solicitudes e Informes</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="clasico">
+  <header class="app-topbar">
+    <div class="brand">
+      <span class="logo-circle" id="brand-initial">HC</span>
+      <div class="brand-text">
+        <h1>Generador de Solicitudes e Informes</h1>
+        <p>Clínica / Centro de Salud</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="settings.html" class="btn secondary">Configuración</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Datos del paciente</h2>
+      <div class="grid-4">
+        <div class="field">
+          <label for="pacienteNombre">Nombre</label>
+          <input type="text" id="pacienteNombre" placeholder="Nombre completo" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="pacienteRut">RUT (formato chileno)</label>
+          <input type="text" id="pacienteRut" placeholder="12.345.678-5" maxlength="12" />
+          <small id="rutEstado" class="muted"></small>
+        </div>
+        <div class="field">
+          <label for="pacienteEdad">Edad</label>
+          <input type="number" id="pacienteEdad" min="0" max="120" placeholder="Edad" />
+        </div>
+        <div class="field">
+          <label for="pacienteFecha">Fecha</label>
+          <input type="date" id="pacienteFecha" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>¿Qué desea generar?</h2>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" class="section-toggle" data-target="#sec-examenes"> Solicitud de Exámenes</label>
+        <label class="chip"><input type="checkbox" class="section-toggle" data-target="#sec-interconsulta"> Interconsulta</label>
+        <label class="chip"><input type="checkbox" class="section-toggle" data-target="#sec-informe"> Informe Médico</label>
+        <label class="chip"><input type="checkbox" id="toggleTodos"> Todos</label>
+      </div>
+    </section>
+
+    <section id="sec-examenes" class="card hidden">
+      <h2>Solicitud de Exámenes</h2>
+      <div class="subsections">
+        <details open>
+          <summary>Analítica Sanguínea</summary>
+          <div class="grid-4">
+            <label><input type="checkbox" class="chk sangre" value="Hemograma completo"> Hemograma completo</label>
+            <label><input type="checkbox" class="chk sangre" value="Glicemia en ayunas"> Glicemia en ayunas</label>
+            <label><input type="checkbox" class="chk sangre" value="HbA1c"> HbA1c</label>
+            <label><input type="checkbox" class="chk sangre" value="Perfil lipídico (colesterol total, LDL, HDL, TG)"> Perfil lipídico</label>
+            <label><input type="checkbox" class="chk sangre" value="Función hepática (TGO, TGP, GGT, FA, bilirrubinas)"> Función hepática</label>
+            <label><input type="checkbox" class="chk sangre" value="Función renal (Urea, Creatinina)"> Función renal</label>
+            <label><input type="checkbox" class="chk sangre" value="Electrolitos (Na, K, Cl)"> Electrolitos</label>
+            <label><input type="checkbox" class="chk sangre" value="PCR"> PCR</label>
+            <label><input type="checkbox" class="chk sangre" value="TSH"> TSH</label>
+            <label><input type="checkbox" class="chk sangre" value="T4 libre"> T4 libre</label>
+            <label><input type="checkbox" class="chk sangre" value="Vitamina B12"> Vitamina B12</label>
+            <label><input type="checkbox" class="chk sangre" value="Ácido fólico"> Ácido fólico</label>
+            <label><input type="checkbox" class="chk sangre" value="Hierro sérico, Ferritina, TIBC"> Hierro/Ferritina/TIBC</label>
+            <label><input type="checkbox" class="chk sangre" value="Prolactina"> Prolactina</label>
+            <label><input type="checkbox" class="chk sangre" value="PT/INR y TTPA"> PT/INR y TTPA</label>
+            <label><input type="checkbox" class="chk sangre" value="Serologías (VHB, VHC, VIH, VDRL)"> Serologías</label>
+            <label><input type="checkbox" class="chk sangre" value="VIH"> VIH</label>
+            <label><input type="checkbox" class="chk sangre" value="VDRL"> VDRL</label>
+            <label><input type="checkbox" class="chk sangre" value="Serología hepatitis B"> Serología hepatitis B</label>
+            <label><input type="checkbox" class="chk sangre" value="Vitamina D"> Vitamina D</label>
+            <label><input type="checkbox" class="chk sangre" value="Factor reumatoídeo"> Factor reumatoídeo</label>
+            <div class="divider"></div>
+            <label><input type="checkbox" class="chk sangre" value="Niveles plasmáticos de Litio"> Niveles plasmáticos de Litio</label>
+            <label><input type="checkbox" class="chk sangre" value="Valproatemia (Ácido valproico)"> Valproatemia</label>
+            <label><input type="checkbox" class="chk sangre" value="Carbamazepinemia"> Carbamazepinemia</label>
+            <label><input type="checkbox" class="chk sangre" value="Clozapina y Norclozapina (niveles plasmáticos)"> Clozapina/Norclozapina</label>
+          </div>
+          <div class="field" style="margin-top:8px">
+            <label for="sangreExtra">Otros exámenes sanguíneos (uno por línea)</label>
+            <textarea id="sangreExtra" rows="3" placeholder="Ej.: Homocisteína\nCortisol AM\nCK total"></textarea>
+          </div>
+        </details>
+
+        <details>
+          <summary>Orina</summary>
+          <div class="grid-4">
+            <label><input type="checkbox" class="chk orina" value="Orina completa"> Orina completa</label>
+            <label><input type="checkbox" class="chk orina" value="RAC (relación albúmina/creatinina)"> RAC</label>
+            <label><input type="checkbox" class="chk orina" value="Screening de drogas en orina (opiáceos, anfetaminas, cocaína, marihuana, benzodiacepinas)"> Screening de drogas en orina (opiáceos, anfetaminas, cocaína, marihuana, benzodiacepinas)</label>
+            <label><input type="checkbox" class="chk orina" value="β-hCG (sangre u orina, según criterio)"> β-hCG</label>
+            <label><input type="checkbox" class="chk orina" value="Urocultivo"> Urocultivo</label>
+          </div>
+        </details>
+
+        <details>
+          <summary>Imagenológicos</summary>
+          <textarea id="imgTexto" rows="4" placeholder="Indicar estudios imagenológicos (TAC, RM, Rx, etc.)"></textarea>
+        </details>
+
+        <details>
+          <summary>Cardiológicos</summary>
+          <div class="grid-3">
+            <label><input type="checkbox" class="chk cardio" value="EKG con DII largo"> EKG con DII largo</label>
+            <label><input type="checkbox" class="chk cardio" value="Holter de Presiones Arteriales de 24 horas"> Holter de PA 24 h</label>
+            <label><input type="checkbox" class="chk cardio" value="Holter de Arritmias 24 horas"> Holter de Arritmias 24 h</label>
+            <label><input type="checkbox" class="chk cardio" value="Ecocardiograma Doppler de superficie"> Ecocardiograma Doppler de superficie</label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="sec-interconsulta" class="card hidden">
+      <h2>Interconsulta</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="especialidad">Especialidad destino</label>
+          <input type="text" id="especialidad" placeholder="Ej.: Neurología, Cardiología, etc." />
+        </div>
+        <div class="field">
+          <label for="derivacionResumen">Motivo y cuadro clínico</label>
+          <textarea id="derivacionResumen" rows="6" placeholder="Describe el motivo de derivación y el cuadro clínico relevante."></textarea>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="diagInterconsulta">Diagnósticos (uno por línea, acepta viñetas o 1., 2., ...)</label>
+          <textarea id="diagInterconsulta" rows="4" placeholder="- Trastorno depresivo mayor
+- Trastorno de ansiedad
+- Hipotiroidismo"></textarea>
+        </div>
+        <div class="field">
+          <label for="indicInterconsulta">Indicaciones de tratamiento actual</label>
+          <textarea id="indicInterconsulta" rows="4" placeholder="1. Sertralina 50 mg/día
+2. Quetiapina 25 mg noche
+3. Psicoterapia semanal"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-informe" class="card hidden">
+      <h2>Informe Médico</h2>
+      <textarea id="informeTexto" rows="10" placeholder="Escribe aquí el informe médico."></textarea>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="field">
+          <label for="diagInforme">Diagnósticos (uno por línea, acepta viñetas o 1., 2., ...)</label>
+          <textarea id="diagInforme" rows="4" placeholder="- Trastorno depresivo mayor
+- Trastorno de ansiedad"></textarea>
+        </div>
+        <div class="field">
+          <label for="indicInforme">Indicaciones de tratamiento actual</label>
+          <textarea id="indicInforme" rows="4" placeholder="1. Ajuste de dosis
+2. Control 4 semanas
+3. Exámenes de control"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions card sticky-actions">
+      <div class="actions-row">
+        <button id="btnPreview" class="btn">Generar documento</button>
+        <button id="btnPDF" class="btn primary">Exportar a PDF</button>
+        <button id="btnLimpiarPaciente" class="btn danger">Limpiar datos</button>
+      </div>
+      <small class="muted">Consejo: al exportar, usa Márgenes = "Ninguno" y activa "Gráficos de fondo".</small>
+    </section>
+
+    <section id="previewWrapper" class="preview-wrapper hidden">
+      <div id="printArea" class="print-area"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configuración | Generador de Solicitudes e Informes</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="clasico">
+  <header class="app-topbar">
+    <div class="brand">
+      <span class="logo-circle">⚙️</span>
+      <div class="brand-text">
+        <h1>Configuración</h1>
+        <p>Logos, firmas, timbres y textos</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="index.html" class="btn secondary">Volver</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Encabezado</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="titulo">Título/encabezado genérico</label>
+          <input type="text" id="titulo" placeholder="Ej.: Centro E-Mental — Psiquiatría & Salud Mental" />
+        </div>
+        <div class="field">
+          <label for="logo">Logo (aparece a la izquierda del encabezado en cada página)</label>
+          <input type="file" id="logo" accept="image/*" />
+          <small class="muted">Se respetan proporciones al exportar (no se deforma).</small>
+          <div class="preview-box"><img id="prevLogo" alt="Logo" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Profesional</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="profNombre">Nombre del profesional</label>
+          <input type="text" id="profNombre" placeholder="Nombre Apellido" />
+        </div>
+        <div class="field">
+          <label for="profRut">RUT del profesional</label>
+          <input type="text" id="profRut" placeholder="12.345.678-5" maxlength="12" />
+        </div>
+        <div class="field">
+          <label for="profEsp">Especialidad</label>
+          <input type="text" id="profEsp" placeholder="Psiquiatría Adultos" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="firma">Firma (altura ~2 cm)</label>
+          <input type="file" id="firma" accept="image/*" />
+          <div class="preview-box"><img id="prevFirma" alt="Firma" /></div>
+        </div>
+        <div class="field">
+          <label for="timbre">Timbre (altura ~2 cm)</label>
+          <input type="file" id="timbre" accept="image/*" />
+          <div class="preview-box"><img id="prevTimbre" alt="Timbre" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pie de página</h2>
+      <div class="field">
+        <label for="footerTextCfg">Texto de pie de página</label>
+        <textarea id="footerTextCfg" rows="3" placeholder="Ej.: Dirección, teléfonos, web, aviso legal"></textarea>
+      </div>
+      <small class="muted">Se mostrará en el pie de cada página.</small>
+    </section>
+
+    <div class="actions-row card keep">
+      <button id="btnGuardar" class="btn primary">Guardar</button>
+      <button id="btnBorrar" class="btn danger">Borrar todo</button>
+    </div>
+  </main>
+
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>
